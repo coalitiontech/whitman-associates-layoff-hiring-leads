@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<!-- OpenStreetMap asks for a Referer with each tile request; this sends the site's origin only. -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Lead desk</title>
+<link rel="icon" href="logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Oswald:wght@300;400&display=swap" rel="stylesheet">
+<style>/*__CSS__*/</style>
+</head>
+<body>
+<!-- Layout: map-list. Filters on top, the list on the left, the map with the open record below it on the right. -->
+<header class="top">
+  <img src="logo.png" alt="Whitman Associates" class="logo" onerror="this.remove()">
+  <div class="title">
+    <h1 id="h1">Lead desk</h1>
+    <p class="sub" id="sub"></p>
+  </div>
+  <nav class="tabs" id="tabs" aria-label="Sections">
+    <a href="#leads" data-tab="leads">Leads</a>
+    <a href="#sources" data-tab="sources">Sources</a>
+    <a href="#scoring" data-tab="scoring">Scoring</a>
+    <a href="#services" data-tab="services">Services</a>
+  </nav>
+  <p class="asof" id="asof"></p>
+</header>
+<p class="sample" id="sample" hidden role="note"></p>
+
+<main id="view-leads" class="desk">
+  <div class="summary">
+    <p class="figs" id="figs"></p>
+    <div class="exports">
+      <button class="btn line" type="button" id="mail">Mailing list (CSV)</button>
+      <button class="btn" type="button" id="csv">Export leads (CSV)</button>
+    </div>
+  </div>
+  <div class="filters" id="filters" role="group" aria-label="Filters">
+    <input type="search" id="q" placeholder="Search name, street, ZIP" aria-label="Search leads">
+    <div class="seg family" id="family" role="group" aria-label="Lead family"></div>
+    <div class="seg grades" id="grades" role="group" aria-label="Grade"></div>
+    <div class="pickers" id="pickers"></div>
+  </div>
+  <div class="panes" id="panes">
+    <section class="list" aria-label="Lead list">
+      <div class="listbar"><p id="count" role="status"></p><button class="link" type="button" id="reset" hidden>Reset filters</button><p id="notes"></p></div>
+      <div class="scroll" id="scroll">
+        <table>
+          <caption class="sr">Leads</caption>
+          <thead><tr id="head"></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <div class="more" id="more"></div>
+        <div class="footer" data-footer></div>
+      </div>
+    </section>
+    <div class="side">
+      <section class="mapbox" aria-label="Map of leads by ZIP code">
+        <div class="map" id="map"></div>
+        <p class="mapnote">Pins sit at ZIP code centers, not street addresses.</p>
+      </section>
+      <article class="record" id="record" aria-label="Lead record" hidden></article>
+    </div>
+  </div>
+</main>
+
+<div class="doc" id="view-sources" hidden></div>
+<div class="doc" id="view-scoring" hidden></div>
+<div class="doc" id="view-services" hidden></div>
+<div class="tip" id="tip" hidden></div>
+
+<script>window.__DATA__ = /*__DATA__*/null;</script>
+<script>/*__APP__*/</script>
+</body>
+</html>

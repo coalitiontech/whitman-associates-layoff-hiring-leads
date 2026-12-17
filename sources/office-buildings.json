@@ -1,0 +1,17 @@
+[
+  {
+    "street": "25 Massachusetts Avenue NW",
+    "zip": "20001",
+    "note": "Office building"
+  },
+  {
+    "street": "800 Connecticut Avenue NW",
+    "zip": "20006",
+    "note": "Office building"
+  },
+  {
+    "street": "9800 Medical Center Drive",
+    "zip": "20850",
+    "note": "Laboratory and office campus"
+  }
+]

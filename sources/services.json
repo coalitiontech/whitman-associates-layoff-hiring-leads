@@ -1,0 +1,235 @@
+[
+  {
+    "id": "temporary-staffing",
+    "title": "Temporary staffing",
+    "url": "https://whitmanjobs.com/employers/temporary-staffing/",
+    "type": "service",
+    "tags": [
+      "temp",
+      "short-term",
+      "coverage"
+    ],
+    "summary": "Temporary office staff for assignments from a few hours to years. Candidates are interviewed and tested on software and language skills, with reference and background checks as needed. Whitman runs payroll for the temps and often fills requests the same day. If a temp is a poor fit, Whitman resolves it on a call."
+  },
+  {
+    "id": "permanent-staffing",
+    "title": "Permanent staffing (direct hire)",
+    "url": "https://whitmanjobs.com/employers/permanent-staffing/",
+    "type": "service",
+    "tags": [
+      "permanent",
+      "direct-hire",
+      "full-time"
+    ],
+    "summary": "Full-time hires from vetted candidates, screened with in-depth interviews, reference and employment checks, skills and language tests, and an optional background check."
+  },
+  {
+    "id": "temp-to-perm",
+    "title": "Temp-to-perm staffing",
+    "url": "https://whitmanjobs.com/employers/temp-to-perm/",
+    "type": "service",
+    "tags": [
+      "temp-to-hire",
+      "trial-period"
+    ],
+    "summary": "A temp works in your office first so you can judge reliability, communication and fit before offering a permanent job. The site cites about 3 months as the usual length and headlines the candidates as guaranteed."
+  },
+  {
+    "id": "event-staffing",
+    "title": "Event staffing",
+    "url": "https://whitmanjobs.com/employers/events/",
+    "type": "service",
+    "tags": [
+      "events",
+      "temp",
+      "coordination"
+    ],
+    "summary": "Staff for small to mid-sized corporate, nonprofit and commercial events such as galas, fundraisers, meetings and conferences, covering planning, supervision, set up and registration."
+  },
+  {
+    "id": "nonprofit-staffing",
+    "title": "Nonprofit staffing",
+    "url": "https://whitmanjobs.com/employers/nonprofits/",
+    "type": "service",
+    "tags": [
+      "nonprofit",
+      "permanent",
+      "temp",
+      "temp-to-hire"
+    ],
+    "summary": "Permanent, temporary and temp-to-hire placement for nonprofits, including project help and leave cover, across D.C., Northern Virginia and Maryland."
+  },
+  {
+    "id": "role-membership-coordinator",
+    "title": "Membership coordinator",
+    "url": "https://whitmanjobs.com/employers/hire-a-membership-coordinator/",
+    "type": "role",
+    "tags": [
+      "membership",
+      "associations",
+      "nonprofit"
+    ],
+    "summary": "Staff who handle renewals, member questions, records and event registration for associations and member-driven nonprofits."
+  },
+  {
+    "id": "role-legal-assistant",
+    "title": "Legal assistant",
+    "url": "https://whitmanjobs.com/employers/hire-a-legal-assistant/",
+    "type": "role",
+    "tags": [
+      "legal",
+      "law-firm"
+    ],
+    "summary": "Support for attorneys with case preparation, file management and research, so lawyers can focus on higher-level work."
+  },
+  {
+    "id": "role-secretary",
+    "title": "Secretary",
+    "url": "https://whitmanjobs.com/employers/hire-a-secretary/",
+    "type": "role",
+    "tags": [
+      "administrative",
+      "secretary"
+    ],
+    "summary": "Office secretaries who manage calendars, communication, records and follow-up for leadership and teams."
+  },
+  {
+    "id": "role-legal-secretary",
+    "title": "Legal secretary",
+    "url": "https://whitmanjobs.com/employers/hire-a-legal-secretary/",
+    "type": "role",
+    "tags": [
+      "legal",
+      "law-firm",
+      "secretary"
+    ],
+    "summary": "Secretaries with legal experience who format and prepare documents, track filing deadlines and coordinate court and client schedules."
+  },
+  {
+    "id": "role-human-resources",
+    "title": "Human resources",
+    "url": "https://whitmanjobs.com/employers/hire-human-resources/",
+    "type": "role",
+    "tags": [
+      "hr"
+    ],
+    "summary": "HR staff for interview scheduling, onboarding, employee records, policy rollout and compliance paperwork."
+  },
+  {
+    "id": "role-office-manager",
+    "title": "Office manager",
+    "url": "https://whitmanjobs.com/employers/hire-office-managers/",
+    "type": "role",
+    "tags": [
+      "office-management"
+    ],
+    "summary": "Office managers who run scheduling, vendors and cross-department coordination so leaders are not pulled into daily fixes."
+  },
+  {
+    "id": "role-quickbooks-expert",
+    "title": "QuickBooks expert",
+    "url": "https://whitmanjobs.com/employers/hire-a-quickbooks-expert/",
+    "type": "role",
+    "tags": [
+      "bookkeeping",
+      "finance"
+    ],
+    "summary": "Bookkeepers skilled in QuickBooks for invoicing, expense entry, reconciliations and reporting."
+  },
+  {
+    "id": "role-executive-assistant",
+    "title": "Executive assistant",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/executive-assistant/",
+    "type": "role",
+    "tags": [
+      "administrative",
+      "executive-support"
+    ],
+    "summary": "Support for executive management: call screening, calendars, board correspondence and reports."
+  },
+  {
+    "id": "role-administrative-assistant",
+    "title": "Administrative assistant",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/administrative-assistant/",
+    "type": "role",
+    "tags": [
+      "administrative"
+    ],
+    "summary": "General office support: phones, meeting scheduling, correspondence and supplies."
+  },
+  {
+    "id": "role-receptionist",
+    "title": "Secretary and receptionist",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/secretary-and-receptionist/",
+    "type": "role",
+    "tags": [
+      "front-desk",
+      "administrative"
+    ],
+    "summary": "Front desk and secretarial staff who greet visitors, route calls, file and write letters and memos."
+  },
+  {
+    "id": "role-clerical-support",
+    "title": "Clerical support",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/clerical-support/",
+    "type": "role",
+    "tags": [
+      "clerical",
+      "administrative"
+    ],
+    "summary": "Clerical staff for filing, data and document handling."
+  },
+  {
+    "id": "role-project-coordinator",
+    "title": "Project coordinator",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/project-manager/",
+    "type": "role",
+    "tags": [
+      "project",
+      "coordination"
+    ],
+    "summary": "Coordinators who help project managers organize work from simple activities to complex plans."
+  },
+  {
+    "id": "role-marketing-assistant",
+    "title": "Marketing assistant",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/marketing-assistant/",
+    "type": "role",
+    "tags": [
+      "marketing"
+    ],
+    "summary": "Assistants for market research, databases, web content and marketing support."
+  },
+  {
+    "id": "role-communications-assistant",
+    "title": "Communications assistant",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/communication-assistant/",
+    "type": "role",
+    "tags": [
+      "communications",
+      "marketing"
+    ],
+    "summary": "Staff who draft and edit copy, maintain web content and run social media posts."
+  },
+  {
+    "id": "role-event-support",
+    "title": "Event support",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/event-support/",
+    "type": "role",
+    "tags": [
+      "events"
+    ],
+    "summary": "Conference, event and convention staff for planning and on-site support."
+  },
+  {
+    "id": "role-office-administrator",
+    "title": "Office administrator",
+    "url": "https://whitmanjobs.com/job-seekers/job-categories/administrative-office/",
+    "type": "role",
+    "tags": [
+      "office-management",
+      "administrative"
+    ],
+    "summary": "Staff who keep office procedures and activities running."
+  }
+]

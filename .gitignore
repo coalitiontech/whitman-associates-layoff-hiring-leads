@@ -1,0 +1,12 @@
+# Plaintext lead data, client inputs and caches never leave this machine.
+data/
+.cache/
+.env
+# The encrypted history lives on its own branch, never here.
+state/
+.DS_Store
+.claude/
+node_modules/
+# Working notes that name real leads or internal decisions. The repository is public.
+LEAD-MODEL.md
+brief.md

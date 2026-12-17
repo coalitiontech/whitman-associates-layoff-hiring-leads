@@ -1,0 +1,20 @@
+{
+  "name": "whitman-layoff-hiring-leads",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Lead desk for Whitman Associates: layoff notices and growth records for employers in Washington, DC, Northern Virginia, Montgomery County and Prince George's County, scored and matched to Whitman's services.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "collect": "node scripts/collect.mjs",
+    "look": "node scripts/collect.mjs --without warn-md",
+    "sample": "node scripts/sample.mjs",
+    "preview": "node scripts/build.mjs --preview",
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "state": "node scripts/state.mjs",
+    "leaks": "node scripts/leak-check.mjs --allow sources/job-boards.json,sources/same-employer.json"
+  }
+}

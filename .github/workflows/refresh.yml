@@ -1,0 +1,114 @@
+# Twice-daily refresh of the lead desk. --min in the page check is about a third of a normal
+# scan's lead count: raise or lower it when the sources change.
+#
+# What each scan does, and what happens when something goes wrong:
+#   1. Check the secrets and run the tests. If either fails, stop: the live page stays as it was.
+#   2. Restore the encrypted history from the `state` branch. No branch yet: start fresh.
+#      Unreachable, damaged or a wrong password: stop, history untouched.
+#   3. Collect. Short API waits are waited out; a long rate limit is skipped until it clears;
+#      a source that is down or limited falls back to its last good pull. Exit codes:
+#        0 fine or handled   4 published, but a person should look   2 nothing to publish
+#   4. Save the history to the `state` branch, one commit that replaces the last. It never goes
+#      on this branch. A failed save does not hold back the page, but fails the run at the end.
+#   5. Build and check the page (opens with the password, enough leads, no plain text), then
+#      commit and push docs/. Skipped when step 3 had nothing to publish.
+#   6. Mark the run failed when a person should look, so GitHub emails the repo owner.
+#
+# Logs and the run summary of a public repo are public: print counts and statuses only.
+# Secrets (Settings > Secrets and variables > Actions):
+#   SITE_PASSWORD    opens the page. 16 characters or more.
+#   STATE_PASSWORD   opens the saved history. 16 characters or more, and not the same one.
+#   LEADGEN_SEC_UA   optional, normally not set: a User-Agent sent to SEC hosts only.
+# This job reads every source, Maryland WARN notices included. Commands an AI runs use
+# --without warn-md instead.
+name: Refresh data
+
+on:
+  schedule: # in UTC, so the Eastern hour moves by one with daylight saving
+    - cron: '17 11 * * *'   # morning Eastern
+    - cron: '17 23 * * *'   # evening Eastern
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check secrets
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          STATE_PASSWORD: ${{ secrets.STATE_PASSWORD }}
+        run: node scripts/publish.mjs check-secrets
+
+      - name: Tests
+        run: npm test
+
+      - name: Restore history
+        env:
+          STATE_PASSWORD: ${{ secrets.STATE_PASSWORD }}
+        run: |
+          node scripts/publish.mjs restore-history
+          node scripts/state.mjs unpack
+
+      - name: Collect
+        id: collect
+        env:
+          LEADGEN_SEC_UA: ${{ secrets.LEADGEN_SEC_UA }}
+        run: |
+          set +e
+          node scripts/collect.mjs   # as of today in America/New_York
+          echo "code=$?" >> "$GITHUB_OUTPUT"
+
+      - name: Save history
+        id: history
+        continue-on-error: true
+        env:
+          STATE_PASSWORD: ${{ secrets.STATE_PASSWORD }}
+        run: |
+          node scripts/state.mjs pack
+          node scripts/publish.mjs save-history
+
+      - name: Build and check page
+        id: build
+        if: steps.collect.outputs.code == '0' || steps.collect.outputs.code == '4'
+        env:
+          SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+        run: |
+          node scripts/build.mjs
+          node scripts/verify-page.mjs --min 50
+
+      - name: Push page
+        id: push
+        if: steps.build.outcome == 'success'
+        run: node scripts/publish.mjs page
+
+      - name: Ask Pages to rebuild
+        if: steps.push.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "::warning::Pages rebuild request failed; the push itself usually triggers one"
+
+      - name: Report
+        if: always()
+        env:
+          COLLECT_CODE: ${{ steps.collect.outputs.code }}
+          BUILD: ${{ steps.build.outcome }}
+          PUSH: ${{ steps.push.outcome }}
+          HISTORY: ${{ steps.history.outcome }}
+        run: node scripts/publish.mjs report
