@@ -2,7 +2,7 @@
 
 A password-protected page that lists employers in Washington, DC, Northern Virginia, Montgomery County and Prince George's County whose office staffing is about to change, scores each one, and drafts a letter for [Whitman Associates](https://whitmanjobs.com/) to send. Every lead comes from a dated public record.
 
-**Address:** https://hamzaaslamcoalition.github.io/whitman-associates-layoff-hiring-leads/ (password required)
+**Address:** https://coalitiontech.github.io/whitman-associates-layoff-hiring-leads/ (password required)
 
 **Refreshed twice a day.** A scheduled GitHub Actions job collects new records twice a day, morning and evening Eastern, and republishes the page. Counts, the grade spread and the state of each source are on the Sources tab.
 
