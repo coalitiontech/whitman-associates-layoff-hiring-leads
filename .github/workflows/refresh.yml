@@ -44,9 +44,13 @@ jobs:
     env:
       CI: 'true'
     steps:
-      - uses: actions/checkout@v4
+      # Check out main as it is now, not the commit the run was queued on: a run that waited
+      # behind another one would otherwise build old code.
+      - uses: actions/checkout@v5
+        with:
+          ref: main
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
 
@@ -97,12 +101,6 @@ jobs:
         id: push
         if: steps.build.outcome == 'success'
         run: node scripts/publish.mjs page
-
-      - name: Ask Pages to rebuild
-        if: steps.push.outcome == 'success'
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh api -X POST "repos/${{ github.repository }}/pages/builds" --silent || echo "::warning::Pages rebuild request failed; the push itself usually triggers one"
 
       - name: Report
         if: always()
