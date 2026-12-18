@@ -44,11 +44,11 @@ jobs:
     env:
       CI: 'true'
     steps:
-      # Check out main as it is now, not the commit the run was queued on: a run that waited
-      # behind another one would otherwise build old code.
+      # Check out the branch as it is now, not the commit the run was queued on: a run that
+      # waited behind another one would otherwise build old code.
       - uses: actions/checkout@v5
         with:
-          ref: main
+          ref: ${{ github.ref }}
 
       - uses: actions/setup-node@v5
         with:
